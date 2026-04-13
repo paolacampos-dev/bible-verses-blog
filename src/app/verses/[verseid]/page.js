@@ -1,7 +1,7 @@
 
 
 async function Verses({ params}) {
-    const { verseid } =  params
+    const { verseid } =  await params
     return(
         <>
         <h2>Bible Verses</h2>
