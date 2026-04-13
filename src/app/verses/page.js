@@ -1,31 +1,22 @@
+// import Link from "next/link";
+import { db } from "@/utils/dbConnection.js"
 
-import { db } from "@/utils/dbConnection.js";
-import Link from "next/link";
+export default async function VersesPage() {
+    const { rows } = await db.query(`SELECT * FROM verses`);
+    console.log(rows);
 
-async function Verses({ searchParams })  {
-    const queryString = await searchParams;
-    // const sort = queryString?.sort === "desc" ? "DESC" : "ASC";
-    // const { rows } = await db.query(`SELECT * FROM verses ORDER BY reference ${sort}`);
-    const { rows } = await db.query(`SELECT * FROM verses`)
-    console.log("ROWS:", rows);
-
-    return(
+    /* return (
         <>
-            {/* <nav className="verse-sort"> */}
-                {/* <Link href= "/verses/?sort=asc">Asc</Link> */}
-                {/* <Link href="/verses/?sort=desc">Desc</Link> */}
-            {/* </nav> */}
-
-            <ul className="verses">
-                {rows.map(verse => (
-                    <li key={verse.id}>
-                        <Link href={`/verses/${verse.id}`}>
-                        {verse.reference}
-                        </Link>
-                    </li>
-                ))}
-            </ul>
-            </>
-    );
+            {rows.map((verse) => {
+                return (
+                    <ul className="verses">
+                        <li key={verse.id}>
+                            {verse.reference}
+                        </li>
+                    </ul>
+                );
+            })}
+        </>
+    );*/
 }
-export default Verses;
+

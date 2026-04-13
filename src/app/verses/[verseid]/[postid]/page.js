@@ -1,6 +1,7 @@
 
 
-async function NewComment() {
+async function NewComment({ params }) {
+    const { postid } = await params
     return(
         
     );
